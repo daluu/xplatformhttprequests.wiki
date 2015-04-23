@@ -6,7 +6,11 @@ This is a live working document, the API spec might change a bit here and there,
 
 The library contains an HTTP Request object class and an HTTP Response object class. The majority of functionality is focused on request object and the response object is mostly a data structure for dealing with the response.
 
-Default values not globally defined for class members yet, they may be implementation dependent until finalized
+Default values not globally defined for class members yet, they may be implementation dependent until finalized.
+
+Initially, the spec focuses on synchronous HTTP requests, but may cover asynchronous requests later.
+
+## Specifications version 0.9
 
 ## HttpRequest
 
