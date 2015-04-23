@@ -43,11 +43,23 @@ The object class should have implicit cookie handling (i.e. persistence w/o user
 ### Request Methods
 
 * **get(url)**
+* **downloadFile(url,[downloadFilePath])** - a GET request that returns a file path (as string or file handle) rather than text string or binary byte string/array. Download file path is optional parameter, and if not specified, will use system temp file location. In some implementations, the download file path might be required.
+* **uploadFile(url,[filePath])** - a POST request for uploading a file. File path is a string. May optionally support passing along POST parameters with the file upload.
 * **post(url,HttpRequest.ContentType,data)**
 * **put(url,HttpRequest.ContentType,data)** - optional, some implementations may not have this
 * **delete(url)** - optional, some implementations may not have this
 * **head(url)** - optional, some implementations may not have this
 * **options(url)** - optional, some implementations may not have this
+
+## Internal implementation details
+
+Internally, the HttpRequest class should implicitly handle data conversion and passing along data to make the HTTP request. For example:
+
+* Private/helper method(s) that convert the queryStringParams and postParams collection of key value pairs into appropriate final query string or POST form data to send for the request w/o the user having to reformat or construct as a single string. All requests should including passing query string parameters if exist, even POST requests. POST parameters, if exist, only passed for POST requests (for ContentType.FORM-DATA and ContentType.MULTIPART-FORM-DATA), (optionally) file upload, and optionally PUT requests.
+
+* Private/helper method to persist cookies by extracting from HTTP response and adding to or updating cookie collection of HttpRequest object before returning HttpResponse.
+
+* Request methods should set the appropriate content type and content length based on the supplied ContentType enum value and data given.
 
 ## HttpResponse
 
