@@ -1,0 +1,65 @@
+# Foreword
+
+This is a live working document, the API spec might change a bit here and there, but it should be mostly stable in the high level definition.
+
+# Overview
+
+The library contains an HTTP Request object class and an HTTP Response object class. The majority of functionality is focused on request object and the response object is mostly a data structure for dealing with the response.
+
+Default values not globally defined for class members yet, they may be implementation dependent until finalized
+
+## HttpRequest
+
+The object class should have implicit cookie handling (i.e. persistence w/o user manually managing/persisting cookies between requests). Only cookies are preserved between requests unless cleared. Other data should be reset after each request.
+
+### Members
+
+* **headers** - a hash, map, dictionary, collection, or associative array containing the headers as key value pairs. Implementations may or may not come with predefined headers, default assumption is empty collection.
+* **cookies** - a hash, map, dictionary, collection, or associative array containing the cookies as key value pairs
+* **queryStringParams** - a hash, map, dictionary, collection, or associative array containing the GET query string parameters as key value pairs
+* **postParams** - a hash, map, dictionary, collection, or associative array containing the POST parameters (usually for web form submission) as key value pairs
+* **timeout** - (optional) defines the HTTP request timeout (integer)
+* **encoding** - defines the encoding of the HTTP response (as string, and e.g. "utf8")
+* **followRedirects** - (optional) boolean flag defining whether to follow HTTP redirects when making the request or not. Not all implementations may implement this
+* **maxRedirects** - (optional) defines how many redirects the request will allow before aborting. Not all implementations may implement this
+* **ContentType** - an enumerated type defining the content type used on POST/PUT requests. For languages that do not have enums, this would be an approximation to an "enum".
+  * **FORM-DATA** - e.g. application/x-www-form-urlencoded
+  * **MULTIPART-FORM-DATA** - e.g. multipart/form-data, file uploads w/ or w/o POST params
+  * **TEXT** - e.g. text/html, text/plain
+  * **JSON** - e.g. application/json
+  * **XML** - e.g. application/xml
+
+### Methods
+
+### Member methods
+
+* **setHeader(headerName,value)** - a (convenience) method to add a header or update its value. In some implementations, the headers collection object is available for direct access
+* **setCookie(cookieName,value)** - a (convenience) method to add a cookie or update its value. In some implementations, the cookies collection object is available for direct access
+* **deleteCookie(cookieName)** - a (convenience) method to delete a cookie. In some implementations, the cookies collection object is available for direct access
+* **clearCookies()** - a (convenience) method to delete all cookies. In some implementations, the cookies collection object is available for direct access
+* **setQueryStringParam(paramName,value)** - a (convenience) method to add a query string parameter or update its value. In some implementations, the queryStringParams collection object is available for direct access
+* **setPostParam(paramName,value)** - a (convenience) method to add a POST parameter or update its value. In some implementations, the postParams collection object is available for direct access
+
+### Request Methods
+
+* **get(url)**
+* **post(url,HttpRequest.ContentType,data)**
+* **put(url,HttpRequest.ContentType,data)** - optional, some implementations may not have this
+* **delete(url)** - optional, some implementations may not have this
+* **head(url)** - optional, some implementations may not have this
+* **options(url)** - optional, some implementations may not have this
+
+## HttpResponse
+
+### Members
+
+* **data** - contains the HTTP response body content. Typically as a string, though some implementations may offer variants
+* **statusCode** - contains the HTTP response status code (integer)
+* **headers** - a hash, map, dictionary, collection, or associative array containing the headers as key value pairs
+* **cookies** - a hash, map, dictionary, collection, or associative array containing the cookies as key value pairs
+* **encoding** - defines the encoding of the HTTP response (as string, and e.g. "utf8")
+
+### Methods
+
+* **getHeader(headerName)** - a (convenience) method to fetch the header value. In some implementations, the headers collection object is available for direct access
+* **getCookie(cookieName)** - a (convenience) method to fetch the cookie value. In some implementations, the cookies collection object is available for direct access
