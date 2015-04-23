@@ -19,9 +19,9 @@ The object class should have implicit cookie handling (i.e. persistence w/o user
 * **queryStringParams** - a hash, map, dictionary, collection, or associative array containing the GET query string parameters as key value pairs
 * **postParams** - a hash, map, dictionary, collection, or associative array containing the POST parameters (usually for web form submission) as key value pairs
 * **timeout** - (optional) defines the HTTP request timeout (integer)
-* **encoding** - defines the encoding of the HTTP response (as string, and e.g. "utf8")
-* **followRedirects** - (optional) boolean flag defining whether to follow HTTP redirects when making the request or not. Not all implementations may implement this
-* **maxRedirects** - (optional) defines how many redirects the request will allow before aborting. Not all implementations may implement this
+* **encoding** - (optional) defines the encoding of the HTTP response (as string, and e.g. "utf8"). Can define as part of HTTP headers instead.
+* **followRedirects** - (optional) boolean flag defining whether to follow HTTP redirects when making the request or not. Not all implementations may implement this. If not implemented, user will have to manually follow redirects.
+* **maxRedirects** - (optional) defines how many redirects the request will allow before aborting. Not all implementations may implement this.
 * **ContentType** - an enumerated type defining the content type used on POST/PUT requests. For languages that do not have enums, this would be an approximation to an "enum".
   * **FORM-DATA** - e.g. application/x-www-form-urlencoded
   * **MULTIPART-FORM-DATA** - e.g. multipart/form-data, file uploads w/ or w/o POST params
@@ -42,9 +42,11 @@ The object class should have implicit cookie handling (i.e. persistence w/o user
 
 ### Request Methods
 
+All methods below will return an HttpResponse object back.
+
 * **get(url)**
 * **downloadFile(url,[downloadFilePath])** - a GET request that returns a file path (as string or file handle) rather than text string or binary byte string/array. Download file path is optional parameter, and if not specified, will use system temp file location. In some implementations, the download file path might be required.
-* **uploadFile(url,[filePath])** - a POST request for uploading a file. File path is a string. May optionally support passing along POST parameters with the file upload.
+* **uploadFile(url,filePath)** - a POST request for uploading a file. File path is a string. May optionally support passing along POST parameters with the file upload.
 * **post(url,HttpRequest.ContentType,data)**
 * **put(url,HttpRequest.ContentType,data)** - optional, some implementations may not have this
 * **delete(url)** - optional, some implementations may not have this
