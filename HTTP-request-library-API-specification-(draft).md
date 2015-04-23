@@ -10,7 +10,7 @@ Default values not globally defined for class members yet, they may be implement
 
 Initially, the spec focuses on synchronous HTTP requests, but may cover asynchronous requests later.
 
-## Specifications version 0.9
+## Specification version 0.9
 
 ## HttpRequest
 
